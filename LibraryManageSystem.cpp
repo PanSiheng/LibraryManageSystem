@@ -51,7 +51,11 @@ static void printBooks(const std::vector<Book> &books) {
 	for (const Book& book : books) {
 		std::time_t add_time = book.addTime;
 		std::tm add_tm = {};
+#ifdef _WIN32
 		if (localtime_s(&add_tm, &add_time) == 0) {
+#else
+		if (localtime_r(&add_time, &add_tm) != nullptr) {
+#endif
 			char buffer[128] = {};
 			if (std::strftime(buffer, sizeof(buffer), "%y/%m/%d %H:%M", &add_tm)) {
 				std::cout << std::setw(6) << std::left << cnt++

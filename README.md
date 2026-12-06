@@ -26,3 +26,11 @@
 1. 克隆本仓库：
    ```bash
    git clone https://github.com/PanSiheng/LibraryManageSystem.git
+2. 编译：
+   vs 下直接构建。
+   
+   其他环境输入
+   ```bash
+   g++ LibraryManageSystem.cpp Book.h Library.h Library.cpp -o LibraryManageSystem
+   ```
+   即可。
